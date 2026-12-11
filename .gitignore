@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+web-prototype/dist/
+web-prototype/scripts/cutout
+*.log
+.env
+.env.local
