@@ -493,7 +493,7 @@ export const BotanicalSVG: React.FC<BotanicalSVGProps> = ({
       role="img"
       aria-label="Digital flower bouquet vase"
       xmlns="http://www.w3.org/2000/svg"
-      style={{ touchAction: interactive ? 'none' : 'auto', userSelect: 'none' }}
+      style={{ touchAction: interactive ? 'pan-y' : 'auto', userSelect: 'none' }}
       onPointerMove={handleSvgPointerMove}
       onPointerUp={handleSvgPointerUp}
       onPointerCancel={handleSvgPointerUp}
@@ -823,6 +823,7 @@ export const BotanicalSVG: React.FC<BotanicalSVGProps> = ({
                   style={{
                     cursor: interactive ? 'grab' : onSelectFlower ? 'pointer' : 'default',
                     opacity: isDimmed ? 0.3 : 1,
+                    touchAction: interactive && !locked ? 'none' : undefined,
                   }}
                   onPointerDown={(e) => handleFlowerPointerDown(e, placed)}
                   onClick={(e) => {

@@ -210,7 +210,7 @@ export const App: React.FC = () => {
             onClick={() => setArchiveOpen(true)}
           >
             <BookOpen size={15} />
-            <span>{UI_COPY.nav.archive[locale]}</span>
+            <span className="nav-btn-label">{UI_COPY.nav.archive[locale]}</span>
             <span className="count-badge">{memories.length}</span>
           </button>
 

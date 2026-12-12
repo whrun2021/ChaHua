@@ -30,9 +30,26 @@ export function persistTheme(theme: PageThemeId): void {
   }
 }
 
+export const THEME_CHROME_COLOR: Record<PageThemeId, string> = {
+  conservatory: '#faf7f4',
+  herbarium: '#f5efe4',
+  monet: '#f6ece4',
+  ikebana: '#f2f1ec',
+  velvet: '#161f1a',
+};
+
 export function syncDocumentTheme(theme: PageThemeId): void {
   if (typeof document !== 'undefined') {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme === 'velvet' ? 'dark' : 'light';
+
+    const chromeColor = THEME_CHROME_COLOR[theme] ?? THEME_CHROME_COLOR.conservatory;
+    let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'theme-color';
+      document.head.appendChild(meta);
+    }
+    meta.content = chromeColor;
   }
 }
